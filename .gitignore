@@ -1,0 +1,16 @@
+# Dependências
+node_modules/
+
+# Arquivos secretos
+.env
+.env.*
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
