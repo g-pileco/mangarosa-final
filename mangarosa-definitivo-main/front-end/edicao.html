@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/manga.ico" type="image/x-icon">
+    <title>Manga Rosa | Edição</title>
+    <link href ="style.css" rel="stylesheet"/>
+</head>
+<body>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+</style>
+</head>
+<body class="login-page">
+
+    	<!-- Criando a parte superior da página, onde ficam o logo, a barra de navegação, o botão do usuário e o carrinho. -->
+	<header class="navbar">
+    <a href="index.html">
+		<div class="space-mono-regular">MangaRosa</div>
+    </a>
+
+    
+
+		<!-- Aqui criamos a barra de navegação. -->
+		<div class="searchbar">
+			<input type="text" placeholder="Categorias, autores, etc...">
+			<button class="search_btn">
+				<i class="ph ph-magnifying-glass"></i>
+			</button>
+      <button type="button">
+        <img src="./img/lupa.png" alt="Pesquisar">
+    </button>
+		</div>
+
+    
+    
+
+		<!-- Ações do usuário (botão de perfil/login) e o carrinho. -->
+		<div class="navbar-icons">
+
+    <a href="carrinho.html">
+        <img src="./img/carrinho.png" alt="Carrinho">
+    </a>
+
+    <a href="/mangarosa-definitivo-main/front-end/login.html">
+        <img src="./img/perfil.png" alt="Minha conta">
+    </a>
+
+</div>  
+	</header>
+
+		<!-- Aqui é o botão de favoritos. -->
+     <nav class="barra-favoritos">
+    <a href="favoritos.html" class="link-favoritos">
+        Favoritos ⭐
+    </a>
+</nav>
+
+
+  <main class="login-main-content">
+    <div class="auth-container">
+      <h1 class="welcome-title">Alteração de dados</h1>
+
+      <div class="auth-columns">
+        <!-- Coluna Esquerda: Foto de perfil -->
+
+        <div class="foto-perfil">
+    <img src="img/perfil.png" id="foto" alt="Foto de perfil" width="50%">
+
+    <input type="file" id="input-foto" accept="image/*" hidden>
+
+    <button type="button" onclick="document.getElementById('input-foto').click()">
+        Editar
+    </button>
+</div>
+        
+        <!-- Coluna Direita: Criar Conta -->
+        <form class="auth-form">
+
+          <div class="form-group">
+            <label for="register-password">Nome:</label>
+            <input type="password" id="register-password" placeholder="Virgínia">
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">CEP:</label>
+            <input type="password" id="register-password" placeholder="00000000">
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">Data de Nascimento:</label>
+            <input type="password" id="register-password" placeholder="xx/xx/xxxx">
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">Senha:</label>
+            <input type="password" id="register-password" placeholder="************">
+          </div>
+
+          <button type="submit" class="btn-submit">Salvar dados</button>
+          <button type="submit" class="btn-submit">Sair da conta</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+
+
+<footer class="footer">
+  <!-- Secção Superior: Colunas -->
+  <div class="footer-top">
+    <div class="footer-column">
+      <h3>Ajuda</h3>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Termos de Uso</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+        <li><a href="#">Fale conosco</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-column">
+      <h3>Quem Somos</h3>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Missão, visão e valores</a></li>
+        <li><a href="#">Grupo MELO</a></li>
+        <li><a href="#">Relações com Investidores</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Secção Inferior: Informações da Empresa -->
+  <div class="footer-bottom">
+    <p class="footer-group-title">Uma empresa do grupo <strong>MELO</strong></p>
+    <p class="footer-legal">
+      Pessoa Jurídica do âmbito privado, com sede na Rua xxxx, 00, Zona Norte, São Paulo – SP, CEP – 00000-xx, escrita sob o CNPJ de nº xxxxxxxx/0001-xx, uma plataforma digital que reúne inúmeros itens em um único local, tendo como principal objetivo facilitar a comunicação entre a loja física com o cliente, otimizando o serviço e/ou venda/compra, essa loja se denomina MangaRosa S.A.
+    </p>
+  </div>
+</footer>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>MangaRosa - Livro</title>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html">
+            <div class="space-mono-regular">MangaRosa</div>
+        </a>
+
+        <div class="navbar-icons">
+            <a href="carrinho.html">
+                <img src="img/carrinho.png" alt="Carrinho">
+            </a>
+
+            <a href="login.html">
+                <img src="img/perfil.png" alt="Minha conta">
+            </a>
+        </div>
+    </header>
+
+    <nav class="barra-favoritos">
+        <a href="favoritos.html" class="link-favoritos">
+            Favoritos ⭐
+        </a>
+    </nav>
+
+    <main class="pagina-livro">
+
+        <div class="capa-livro">
+            <img id="imagem-livro" src="" alt="Capa do livro">
+        </div>
+
+        <div class="informacoes-livro">
+
+            <h1 id="titulo-livro">Carregando...</h1>
+
+            <h2 id="autor-livro"></h2>
+
+            <h3 class="titulo-sinopse">Sinopse</h3>
+
+            <p class="sinopse" id="descricao-livro"></p>
+
+            <p class="preco-livro" id="preco-livro"></p>
+
+            <p id="estoque-livro"></p>
+
+            <div class="botoes-livro">
+                <button class="btn-livro" type="button" id="btn-comprar">
+                    Comprar
+                </button>
+
+                <button class="btn-livro" type="button" id="btn-favoritar">
+                    ♡
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="livro.js"></script>
+
+</body>
+</html>

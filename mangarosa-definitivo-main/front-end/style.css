@@ -1,0 +1,1745 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+/* =========================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   2. PARTE SUPERIOR / NAVBAR
+   ========================================= */
+.navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 30px;
+	background-color: #8a8a8a;
+	border-bottom: 1px solid #2a2a2a;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+}
+
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar-icons img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.navbar-icons img:hover {
+    transform: scale(1.1);
+}
+
+.space-mono-regular {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 33px;
+  color: white;
+}
+
+/* Barra de pesquisa */
+.searchbar {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+	margin-right: 40px;
+	border-radius: 20px;
+	width: 400px;
+	padding: 5px 15px;
+	background-color: #ffffff;
+}
+
+.searchbar button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: auto;
+    height: auto;
+    line-height: 1;
+}
+
+.searchbar button img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.searchbar input {
+	border: none;
+	outline: none;
+	width: 100%;
+	padding: 5px;
+	font-size: 15px;
+	color: #333333;
+}
+
+.barra-pesquisa {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 50px;
+    width: 350px;
+    height: 42px;
+    padding: 0 12px 0 20px;
+}
+
+.barra-pesquisa input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    font-size: 22px;
+    width: 100%;
+}
+
+.barra-pesquisa input::placeholder {
+    color: #aaaaaa;
+}
+
+.barra-pesquisa button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+
+/* =========================================
+   3. SUB-MENU E FAVORITOS
+   ========================================= */
+.sub_menu {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 40px;
+	background-color: #212020;
+}
+
+.menu_container {
+	position: relative;
+}
+
+.barra-favoritos {
+    width: 100%;
+    height: 5%;
+    background-color: #242424;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.link-favoritos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.link-favoritos img {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* =========================================
+   4. CARROSSEL E VITRINE
+   ========================================= */
+.carousel {
+    margin-top: 35px;
+}
+.d-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 25px;
+    margin: 0 auto;
+    height: 300px;
+    object-fit: cover;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    padding: 10px;
+}
+
+.prev-btn {
+    left: 15%;
+}
+
+.next-btn {
+    right: 15%;
+}
+
+.carousel-item {
+    transition: transform 1s ease-in-out;
+}
+
+.carousel-fade .carousel-item {
+    transition: opacity 1.2s ease-in-out;
+}
+
+
+.titulo-generos, .titulo-categoria {
+    background-color: #c0c0c0;
+    border-radius: 50px;
+    margin: 30px 2.5%;
+    padding: 5px 50px;
+}
+
+.titulo-generos h2, .titulo-categoria h2 {
+    color: black;
+    margin: 0;
+    font-size: 32px;
+}
+
+.lista-generos {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    text-align: center;
+    gap: 20px;
+    padding: 10px 30px;
+}
+
+.genero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+    text-decoration: none;
+    color: white;
+}
+
+.genero img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    transition: 0.3s;
+}
+
+.genero img:hover {
+    transform: scale(1.08);
+}
+
+.genero h3 {
+    font-size: 24px;
+    margin-top: 20px;
+    color: white;
+}
+
+.vitrine-livros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 100px 40px;
+    padding: 15px 5%;
+}
+
+.livro {
+    width: 230px;
+    height: 312px;
+    display: block;
+    border-radius: 40px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.livro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.livro:hover {
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   5. FOOTER (RODAPÉ)
+   ========================================= */
+.footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 40px 20px 30px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #333333;
+}
+
+.footer-column {
+  flex: 1;
+  padding: 0 40px;
+}
+
+.footer-column:first-child {
+  border-right: 1px solid #555555;
+  text-align: left;
+}
+
+.footer-column h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin-bottom: 12px;
+}
+
+.footer-column a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  max-width: 850px;
+  margin: 30px auto 0;
+}
+
+.footer-group-title {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.footer-legal {
+  font-size: 11px;
+  color: #999999;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PÁGINA DE LOGIN (ESTRUTURA FINAL)
+   ========================================= */
+
+body.login-page {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+.login-main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 950px;
+}
+
+.welcome-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 50px;
+}
+
+.auth-columns {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 50px;
+}
+
+.auth-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.divider {
+  width: 2px;
+  background-color: #666666;
+}
+
+.form-group {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 20px;
+  margin-bottom: 10px;
+  padding-left: 12px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 48px;
+  background-color: #bdbdbd;
+  border: none;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-size: 15px;
+  color: #111111;
+  outline: none;
+}
+
+.form-group input::placeholder {
+  color: #222222;
+}
+
+.input-with-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-note input {
+  padding-right: 130px;
+}
+
+.readonly-note {
+  position: absolute;
+  right: 18px;
+  font-size: 14px;
+  color: #111111;
+  pointer-events: none;
+}
+
+.forgot-password {
+  color: #ffffff;
+  font-size: 14px;
+  text-decoration: underline;
+  margin-top: -6px;
+  margin-bottom: 35px;
+  padding-left: 8px;
+  align-self: flex-start;
+}
+
+.btn-submit {
+  align-self: center;
+  background-color: #bdbdbd;
+  color: #000000;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 40px;
+  font-size: 20px;
+  white-space: nowrap; /* Evita que o texto "Criar Conta" quebre em duas linhas */
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #d6d6d6;
+}
+
+.footer {
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .auth-columns {
+    flex-direction: column;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+
+/* alteração de foto */
+
+.foto-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.foto-perfil img {
+    width: 215px;
+    height: 215px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+}
+
+.foto-perfil button {
+    width: 205px;
+    height: 56px;
+    border: none;
+    border-radius: 20px;
+    background-color: #bdbdbd;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+
+
+/* descrição dos livros */
+
+
+.pagina-livro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 11%;
+    padding: 65px 8%;
+    min-height: 80vh;
+    background-color: black;
+    color: white;
+}
+
+.capa-livro {
+    width: 30%;
+}
+
+.capa-livro img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.informacoes-livro {
+    width: 48%;
+}
+
+.informacoes-livro h1 {
+    font-size: 42px;
+    margin: 0;
+}
+
+.informacoes-livro h2 {
+    font-size: 30px;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.titulo-sinopse {
+    font-size: 24px;
+    color: #999;
+    margin-top: 25px;
+}
+
+.sinopse {
+    font-size: 23px;
+    color: #999;
+    line-height: 1.35;
+}
+
+.preco-livro {
+    font-size: 40px;
+    margin-top: 25px;
+}
+
+.botoes-livro {
+    display: flex;
+    gap: 40px;
+    margin-top: 25px;
+}
+
+.btn-livro {
+    background-color: black;
+    color: white;
+    border: 3px solid white;
+    border-radius: 16px;
+    padding: 8px 28px;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-livro:hover {
+    background-color: white;
+    color: black;
+}
+
+
+
+/* favoritos */
+
+.lista-favoritos {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    padding: 50px 8%;
+    background-color: black;
+    color: white;
+}
+
+.livro-favorito {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.livro-favorito img {
+    width: 230px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 35px;
+}
+
+.informacoes-favorito {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.informacoes-favorito h2 {
+    font-size: 42px;
+    margin: 0;
+}
+
+.informacoes-favorito p {
+    font-size: 30px;
+    color: #aaa;
+    margin: 0;
+}
+
+.btn-desfavoritar {
+    margin-top: 135px;
+    background-color: #222;
+    color: white;
+    border: 3px solid white;
+    border-radius: 17px;
+    padding: 8px 30px;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-desfavoritar:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* Configurações */
+
+/* Barra superior */
+
+.navbar-admin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #777;
+    height: 85px;
+    color: white;
+    padding: 0 25px;
+}
+
+.logo-admin {
+    font-size: 42px;
+}
+
+.visitar-site {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 15px;
+    background-color: #999;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+.admin-perfil {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 25px;
+}
+
+.admin-perfil img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* Layout */
+
+.painel-admin {
+    display: flex;
+    min-height: calc(100vh - 85px);
+    align-items: flex-start;
+    background-color: black;
+}
+
+
+/* Menu lateral */
+
+.menu-admin {
+    width: 210px;
+    flex-shrink: 0;
+    height: fit-content;
+    background-color:   #999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu-admin a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 75px;
+    color: black;
+    text-decoration: none;
+    font-size: 24px;
+    transition: 0.3s;
+}
+
+.menu-admin a:hover {
+    background-color: #bbb;
+}
+
+.pagina-ativa {
+    background-color: #888;
+}
+
+
+/* Conteúdo */
+
+.conteudo-config {
+    flex: 1;
+    background-color: black;
+    color: white;
+    padding: 10px 35px;
+}
+
+
+/* Título e botão */
+
+.cabecalho-config {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cabecalho-config h1 {
+    font-size: 45px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.btn-salvar {
+    background-color: #bdbdbd;
+    border: none;
+    border-radius: 17px;
+    width: 200px;
+    height: 60px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-salvar:hover {
+    background-color: white;
+}
+
+
+/* Configurações */
+
+.config-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 100px;
+}
+
+.config-item h2 {
+    font-size: 43px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.config-item p {
+    font-size: 30px;
+    margin: 5px 0 0;
+}
+
+.pagamento {
+    display: block;
+    margin-top: 35px;
+}
+
+.pagamento p {
+    margin-top: 5px;
+}
+
+
+/* Switch */
+
+.switch {
+    position: relative;
+    width: 115px;
+    height: 58px;
+    flex-shrink: 0;
+    margin-right: 25%;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #777;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    height: 46px;
+    width: 46px;
+    left: 7px;
+    top: 6px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(55px);
+}
+
+.switch input:checked + .switch-slider {
+    background-color: #777;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+
+    .navbar-admin {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .logo-admin {
+        font-size: 30px;
+    }
+
+    .visitar-site {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .admin-perfil {
+        font-size: 18px;
+    }
+
+    .painel-admin {
+        flex-direction: column;
+        background-color: black;
+    }
+
+    .menu-admin {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .menu-admin a {
+        width: 50%;
+        height: 55px;
+        font-size: 18px;
+    }
+
+    .conteudo-config {
+        padding: 20px;
+    }
+
+    .cabecalho-config h1 {
+        font-size: 30px;
+    }
+
+    .btn-salvar {
+        width: 120px;
+        height: 50px;
+        font-size: 22px;
+    }
+
+    .config-item h2 {
+        font-size: 28px;
+    }
+
+    .config-item p {
+        font-size: 20px;
+    }
+
+    .config-item {
+        margin-top: 60px;
+    }
+
+    .switch {
+        margin-right: 0;
+        width: 80px;
+        height: 45px;
+    }
+
+    .switch-slider::before {
+        height: 35px;
+        width: 35px;
+    }
+
+    .switch input:checked + .switch-slider::before {
+        transform: translateX(35px);
+    }
+}
+
+
+
+/* =========================================
+   PÁGINA DE USUÁRIOS DO ADMIN
+   ========================================= */
+
+/* ÁREA DE USUÁRIOS */
+
+.usuarios-painel {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+.usuarios-topo {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 85px;
+}
+
+.usuarios-topo h1 {
+    font-size: 40px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.btn-cadastrar {
+    background-color: #bdbdbd;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    width: 300px;
+    height: 60px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.btn-cadastrar:hover {
+    background-color: #999;
+}
+
+.usuarios-busca {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 30px;
+    padding: 5px 15px;
+    width: 300px;
+    height: 45px;
+    box-sizing: border-box;
+}
+
+.usuarios-busca input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    background: transparent;
+    color: black;
+}
+
+.btn-busca {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.btn-busca img {
+    width: 25px;
+}
+
+
+/* ORGANIZAÇÃO */
+
+.usuarios-layout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.usuarios-lista {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+
+/* CARDS DE USUÁRIOS */
+
+.usuario-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: #252525;
+    min-height: 95px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.usuario-icon {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #777;
+    border-radius: 50%;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.usuario-nome {
+    font-size: 30px;
+    font-weight: normal;
+    color: white;
+}
+
+.usuario-email {
+    font-size: 25px;
+    color: #aaa;
+}
+
+.usuario-tipo {
+    font-size: 16px;
+    color: #aaa;
+}
+
+
+/* BOTÕES */
+
+.usuario-acoes {
+    display: flex;
+    gap: 30px;
+    margin-top: 8px;
+    margin-left: 8px;
+    align-items: center;
+}
+
+.usuario-acoes button {
+    background-color: #bdbdbd;
+    border: none;
+    border-radius: 20px;
+    width: 220px;
+    height: 60px;
+    font-size: 25px;
+    color: black;
+    cursor: pointer;
+}
+
+.usuario-acoes button:hover {
+    background-color: #999;
+}
+
+.usuario-acoes span {
+    font-size: 18px;
+    color: #aaa;
+}
+
+
+/* FILTRO */
+
+.usuarios-filtro {
+    background-color: #252525;
+    width: 180px;
+    min-width: 180px;
+    height: 285px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.usuarios-filtro h2 {
+    font-weight: normal;
+    font-size: 25px;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.usuarios-filtro button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.usuarios-filtro button:hover {
+    background-color: #444;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .usuarios-topo {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .usuarios-layout {
+        flex-direction: column;
+    }
+
+    .usuarios-lista {
+        width: 100%;
+    }
+
+    .usuarios-filtro {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+    }
+
+    .usuario-info {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .usuarios-painel {
+        padding: 20px;
+    }
+
+    .usuarios-topo {
+        margin-bottom: 35px;
+    }
+
+    .usuarios-topo h1 {
+        font-size: 32px;
+    }
+
+    .btn-cadastrar {
+        width: auto;
+        padding: 0 25px;
+        font-size: 20px;
+    }
+
+    .usuarios-busca {
+        width: 100%;
+    }
+
+    .usuario-nome {
+        font-size: 22px;
+    }
+
+    .usuario-email {
+        font-size: 16px;
+    }
+
+    .usuario-acoes button {
+        width: auto;
+        padding: 0 25px;
+        font-size: 18px;
+    }
+
+}
+
+
+/* PÁGINA PRODUTOS DO ADMIN */
+
+.produtos-painel {
+    margin-left: 220px; /* Ajuste consoante a largura exata do teu .menu-admin */
+    padding: 25px 40px;
+    color: white;
+}
+
+.produtos-titulo {
+    font-size: 40px;
+    font-weight: normal;
+    margin: 0 0 40px 0;
+}
+
+/* Grelha de 2 colunas */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 40px;
+    max-width: 1100px;
+}
+
+/* Card individual do livro/mangá */
+.produto-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.produto-capa {
+    width: 175px;
+    height: 255px;
+    object-fit: cover;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.produto-detalhes {
+    padding-top: 8px;
+}
+
+.produto-detalhes h2 {
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.35;
+    margin: 0 0 12px 0;
+}
+
+.produto-detalhes p {
+    font-size: 24px;
+    margin: 0;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1000px) {
+    .produtos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .produtos-painel {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .produto-capa {
+        width: 130px;
+        height: 190px;
+    }
+
+    .produto-detalhes h2 {
+        font-size: 20px;
+    }
+
+    .produto-detalhes p {
+        font-size: 18px;
+    }
+}
+
+.produtos-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+.produtos-cabecalho .produtos-titulo {
+    margin: 0;
+}
+
+.btn-adicionar-livro {
+    background-color: #6d6d6d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-left: auto;
+    flex-shrink: 0;
+    margin-right: 0px;
+}
+
+
+
+/* =========================================
+   PÁGINA DE ADICIONAR LIVRO
+   ========================================= */
+
+.adicionar-livro-painel {
+    margin-left: 220px;
+    padding: 35px 40px;
+    min-height: calc(100vh - 85px);
+    background-color: #050505;
+    color: white;
+}
+
+.adicionar-livro-titulo {
+    font-size: 40px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.adicionar-livro-subtitulo {
+    color: #aaa;
+    font-size: 20px;
+    margin-bottom: 35px;
+}
+
+.formulario-livro {
+    max-width: 850px;
+}
+
+.campo-livro {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.campo-livro label {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.campo-livro input,
+.campo-livro textarea,
+.campo-livro select {
+    width: 100%;
+    background-color: #bdbdbd;
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 17px;
+    outline: none;
+}
+
+.campo-livro input {
+    height: 50px;
+}
+
+.campo-livro textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.campo-livro input::placeholder,
+.campo-livro textarea::placeholder {
+    color: #333;
+}
+
+.campo-livro input:focus,
+.campo-livro textarea:focus,
+.campo-livro select:focus {
+    outline: 2px solid #888;
+}
+
+.linha-campos-livro {
+    display: flex;
+    gap: 25px;
+}
+
+.linha-campos-livro .campo-livro {
+    flex: 1;
+}
+
+.campo-livro input[type="file"] {
+    height: auto;
+    padding: 12px;
+}
+
+.campo-livro small {
+    color: #999;
+    margin-top: 8px;
+}
+
+.acoes-livro {
+    display: flex;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.btn-cadastrar-livro {
+    background-color: #bdbdbd;
+    color: black;
+    border: none;
+    border-radius: 17px;
+    padding: 14px 30px;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cadastrar-livro:hover {
+    background-color: white;
+}
+
+.btn-cancelar-livro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #222;
+    color: white;
+    border: 2px solid white;
+    border-radius: 17px;
+    padding: 14px 30px;
+    font-size: 21px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-cancelar-livro:hover {
+    background-color: white;
+    color: black;
+}
+
+@media (max-width: 768px) {
+    .adicionar-livro-painel {
+        margin-left: 0;
+        padding: 25px 20px;
+    }
+
+    .linha-campos-livro {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .acoes-livro {
+        flex-direction: column;
+    }
+}
+
+.navbar-admin .space-mono-regular {
+    font-family: "Space Mono", monospace;
+    font-size: 33px;
+    color: white;
+    text-decoration: none;
+}
+
+/* PÁGINA DE GÊNEROS */
+
+.pagina-genero {
+    padding: 35px 5%;
+    min-height: 80vh;
+    background-color: #050505;
+    color: white;
+}
+
+.pagina-genero h1 {
+    font-size: 32px;
+    font-weight: normal;
+    color: black;
+    background-color: #c0c0c0;
+    border-radius: 50px;
+    padding: 5px 50px;
+    margin-bottom: 40px;
+}
+
+.livros-genero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 30px;
+}
+
+.livro-genero-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #252525;
+    border-radius: 15px;
+    padding: 18px;
+    text-align: center;
+    width: 100%;
+    max-width: 240px;
+    justify-self: center;
+}
+
+.livro-genero-capa {
+    width: 100%;
+    max-width: 210px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.livro-genero-detalhes {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.livro-genero-detalhes h2 {
+    font-size: 22px;
+}
+
+.livro-genero-detalhes p {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 900px) {
+    .livros-genero {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .livros-genero {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   CARRINHO
+========================================= */
+
+.pagina-carrinho {
+    padding: 35px 5%;
+    min-height: 75vh;
+    background-color: #050505;
+    color: white;
+}
+
+.titulo-carrinho {
+    background-color: #c0c0c0;
+    color: black;
+    border-radius: 50px;
+    padding: 8px 35px;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.conteudo-carrinho {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.lista-carrinho {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: #c0c0c0;
+    color: black;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.item-carrinho > img {
+    width: 130px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.informacoes-carrinho {
+    flex: 1;
+}
+
+.informacoes-carrinho h2 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.informacoes-carrinho p {
+    margin-bottom: 8px;
+}
+
+.controles-quantidade {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.controles-quantidade button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid black;
+    border-radius: 5px;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-remover-carrinho {
+    background: #242424;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.resumo-carrinho {
+    background-color: #c0c0c0;
+    color: black;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.resumo-carrinho h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.resumo-linha,
+.resumo-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.resumo-total {
+    border-top: 2px solid #777;
+    padding-top: 18px;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.resumo-carrinho > button {
+    width: 100%;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .conteudo-carrinho {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Informações dos cards da vitrine */
+.vitrine-livros .livro h3 {
+    color: white;
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+.vitrine-livros .livro p {
+    color: white;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.livro-genero-card {
+    text-decoration: none;
+    color: white;
+}
+
+.livro-genero-card:hover {
+    text-decoration: none;
+    color: white;
+}
+
+.livro-genero-detalhes h2,
+.livro-genero-detalhes p {
+    color: white;
+    text-decoration: none;
+}

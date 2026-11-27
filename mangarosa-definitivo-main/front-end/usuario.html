@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Usuários - MangaRosa</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO ADMINISTRATIVO -->
+    <header class="navbar-admin">
+
+        <a href="index.html">
+            <div class="space-mono-regular">MangaRosa</div>
+        </a>
+
+        <a href="index.html" class="visitar-site">
+            Visualizar como visitante
+        </a>
+
+        <div class="admin-perfil">
+            <span>Olá, admin</span>
+            <img src="./img/perfil.png" alt="Perfil">
+        </div>
+
+    </header>
+
+
+    <!-- PAINEL ADMINISTRATIVO -->
+    <div class="painel-admin">
+
+        <!-- MENU LATERAL -->
+        <aside class="menu-admin">
+
+            <a href="produtos.html">
+                Produtos
+            </a>
+
+            <a href="usuario.html" class="pagina-ativa">
+                Usuários
+            </a>
+
+            <a href="configuracoes.html">
+                Configurações
+            </a>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="usuarios-painel">
+
+            <!-- CABEÇALHO DA PÁGINA -->
+            <div class="usuarios-topo">
+
+                <h1 class="usuarios-titulo">Usuários</h1>
+
+                <button
+                    class="btn-cadastrar"
+                    type="button"
+                    onclick="alert('Cadastro de usuários será implementado em seguida.')">
+
+                    Cadastrar
+
+                </button>
+
+                <!-- PESQUISA -->
+                <div class="usuarios-busca">
+
+                    <input
+                        type="text"
+                        placeholder="usuario1, admin2 etc."
+                        aria-label="Pesquisar usuários">
+
+                    <button class="btn-busca" type="button">
+                        <img src="./img/lupa.png" alt="Buscar">
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LISTAGEM E FILTROS -->
+            <div class="usuarios-layout">
+
+                <!-- USUÁRIOS CARREGADOS PELO JAVASCRIPT -->
+                <div class="usuarios-lista">
+
+                    <p>Carregando usuários...</p>
+
+                </div>
+
+
+                <!-- FILTROS -->
+                <aside class="usuarios-filtro">
+
+                    <h2>Tipo: C</h2>
+
+                    <button type="button">
+                        Cliente
+                    </button>
+
+
+                    <h2>Tipo: A</h2>
+
+                    <button type="button">
+                        Admin
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="usuario.js"></script>
+
+</body>
+
+</html>

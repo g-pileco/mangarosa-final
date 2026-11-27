@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manga Rosa | Adicionar Livro</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar-admin">
+
+        <a href="index.html" class="space-mono-regular logo-admin">
+            MangaRosa
+        </a>
+
+        <a href="produtos.html" class="visitar-site">
+            Voltar aos produtos
+        </a>
+
+    </header>
+
+    <main class="adicionar-livro-painel">
+
+        <h1 class="adicionar-livro-titulo">Adicionar livro</h1>
+
+        <p class="adicionar-livro-subtitulo">
+            Preencha as informações do livro que deseja cadastrar.
+        </p>
+
+        <form id="form-livro" class="formulario-livro">
+
+            <div class="campo-livro">
+                <label for="titulo">Título do livro</label>
+                <input type="text" id="titulo" name="titulo"
+                    placeholder="Digite o título do livro" required>
+            </div>
+
+            <div class="campo-livro">
+                <label for="autor">Autor</label>
+                <input type="text" id="autor" name="autor"
+                    placeholder="Digite o nome do autor" required>
+            </div>
+
+            <div class="campo-livro">
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao"
+                    placeholder="Digite a descrição do livro" required></textarea>
+            </div>
+
+            <div class="linha-campos-livro">
+
+                <div class="campo-livro">
+                    <label for="preco">Preço (R$)</label>
+                    <input type="number" id="preco" name="preco"
+                        min="0.01" step="0.01" placeholder="29.90" required>
+                </div>
+
+                <div class="campo-livro">
+                    <label for="estoque">Estoque</label>
+                    <input type="number" id="estoque" name="estoque"
+                        min="0" step="1" placeholder="10" required>
+                </div>
+
+            </div>
+
+            <div class="campo-livro">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="id_categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                </select>
+            </div>
+
+            <div class="campo-livro">
+                <label for="imagem">Capa do livro</label>
+                <input type="file" id="imagem" name="imagem"
+                    accept="image/png, image/jpeg, image/webp" required>
+
+                <small>Formatos aceitos: JPG, PNG e WEBP. Máximo de 5 MB.</small>
+            </div>
+
+            <div class="acoes-livro">
+
+                <button type="submit" class="btn-cadastrar-livro">
+                    Cadastrar livro
+                </button>
+
+                <a href="produtos.html" class="btn-cancelar-livro">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+<script src="adicionar-livro.js"></script>
+</body>
+</html>

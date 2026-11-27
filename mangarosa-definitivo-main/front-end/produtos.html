@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
+
+    <link rel="icon" href="img/manga.ico" type="image/x-icon">
+
+    <link href="style.css" rel="stylesheet">
+
+    <title>Manga Rosa</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="navbar-admin">
+
+        <a href="index.html">
+            <div class="space-mono-regular">MangaRosa</div>
+        </a>
+
+        <a href="#" class="visitar-site">
+            Visualizar como visitante
+        </a>
+
+        <div class="admin-perfil">
+            <span>Olá, admin</span>
+            <img src="./img/perfil.png" alt="Perfil">
+        </div>
+
+    </header>
+
+    <!-- Layout administrativo -->
+    <div class="painel-admin">
+
+        <!-- Menu lateral -->
+        <aside class="menu-admin">
+
+            <a href="produtos.html" class="pagina-ativa">Produtos</a>
+            <a href="usuario.html">Usuários</a>
+            <a href="configuracoes.html">Configurações</a>
+
+        </aside>
+
+        <!-- Conteúdo Principal de Produtos -->
+        <main class="produtos-painel">
+
+            <div class="produtos-cabecalho">
+
+                <h1 class="produtos-titulo">Produtos</h1>
+
+                <button type="button"
+                    class="btn-adicionar-livro"
+                    onclick="window.location.href='adicionar-livro.html'">
+
+                    + Adicionar livro
+
+                </button>
+
+            </div>
+
+            <!-- Grelha de produtos -->
+            <section class="produtos-grid" id="lista-livros">
+                <p>Carregando livros...</p>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="produtos.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

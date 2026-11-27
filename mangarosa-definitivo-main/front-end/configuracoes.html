@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/manga.ico" type="image/x-icon">
+    <title>Manga Rosa</title>
+    <link href ="style.css" rel="stylesheet"/>
+</head>
+<body>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+</style>
+</head>
+<body>
+
+
+<!-- Barra superior -->
+<header class="navbar-admin">
+
+       <a href="index.html">
+		<div class="space-mono-regular">MangaRosa</div>
+    </a>    
+
+    <a href="#" class="visitar-site">
+        Visualizar como visitante
+    </a>
+
+    <div class="admin-perfil">
+        <span>Olá, admin</span>
+        <img src="./img/perfil.png" alt="Perfil">
+    </div>
+
+</header>
+
+<!-- Layout administrativo -->
+<div class="painel-admin">
+
+    <!-- Menu lateral -->
+    <aside class="menu-admin">
+        
+        <a href="produtos.html">Produtos</a>
+        <a href="usuario.html">Usuários</a>
+        <a href="configuracoes.html" class="pagina-ativa">Configurações</a>
+
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="conteudo-config">
+
+        <div class="cabecalho-config">
+            <h1>Configurações</h1>
+
+            <button class="btn-salvar">Salvar</button>
+        </div>
+
+        <section class="config-item pagamento">
+
+            <h2>Formas de pagamento ativas:</h2>
+
+            <p>Cartão de crédito, cartão de crédito, PIX</p>
+
+        </section>
+
+        <section class="config-item">
+
+            <div class="texto-config">
+                <h2>Novos cadastros:</h2>
+
+                <p>Permite que novos cadastros sejam feitos no site</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="switch-slider"></span>
+            </label>
+
+        </section>
+
+        <section class="config-item">
+
+            <div class="texto-config">
+                <h2>Modo de manutenção:</h2>
+
+                <p>
+                    Ao ativar, o site entra no modo de manutenção e fica
+                    fora do ar pelo tempo em que a opção estiver ativa
+                </p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="switch-slider"></span>
+            </label>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+
+</html>

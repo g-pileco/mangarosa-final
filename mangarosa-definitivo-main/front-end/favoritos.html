@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="img/manga.ico" type="image/x-icon">
+    <link href="style.css" rel="stylesheet">
+    <title>Manga Rosa | Favoritos</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="navbar">
+        <a href="index.html">
+            <div class="space-mono-regular">MangaRosa</div>
+        </a>
+
+        <div class="searchbar">
+            <input type="text" placeholder="Categorias, autores, etc...">
+
+            <button type="button">
+                <img src="./img/lupa.png" alt="Pesquisar">
+            </button>
+        </div>
+
+        <div class="navbar-icons">
+            <a href="carrinho.html">
+                <img src="./img/carrinho.png" alt="Carrinho">
+            </a>
+
+            <a href="login.html">
+                <img src="./img/perfil.png" alt="Minha conta">
+            </a>
+        </div>
+    </header>
+
+    <!-- Favoritos -->
+    <nav class="barra-favoritos">
+        <a href="favoritos.html" class="link-favoritos">
+            Favoritos ⭐
+        </a>
+    </nav>
+
+    <!-- Título -->
+    <div class="titulo-generos">
+        <h2>Favoritos</h2>
+    </div>
+
+    <!-- Livros carregados pelo JavaScript -->
+    <section class="lista-favoritos" id="lista-favoritos">
+        <p>Carregando favoritos...</p>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <div class="footer-column">
+                <h3>Ajuda</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Fale conosco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quem Somos</h3>
+                <ul>
+                    <li><a href="#">Sobre nós</a></li>
+                    <li><a href="#">Missão, visão e valores</a></li>
+                    <li><a href="#">Grupo MELO</a></li>
+                    <li><a href="#">Relações com Investidores</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-group-title">
+                Uma empresa do grupo <strong>MELO</strong>
+            </p>
+
+            <p class="footer-legal">
+                Pessoa Jurídica do âmbito privado, com sede na Rua xxxx, 00,
+                Zona Norte, São Paulo – SP, CEP – 00000-xx, escrita sob o CNPJ
+                de nº xxxxxxxx/0001-xx, uma plataforma digital que reúne
+                inúmeros itens em um único local, tendo como principal
+                objetivo facilitar a comunicação entre a loja física com o
+                cliente, otimizando o serviço e/ou venda/compra, essa loja
+                se denomina MangaRosa S.A.
+            </p>
+        </div>
+
+    </footer>
+
+    <script src="favoritos.js"></script>
+
+</body>
+</html>
