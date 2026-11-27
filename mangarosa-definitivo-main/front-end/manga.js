@@ -1,6 +1,4 @@
 
-const API = 'http://localhost:3000';
-
 const listaMangas = document.getElementById('lista-mangas');
 
 async function carregarMangas() {
@@ -8,10 +6,14 @@ async function carregarMangas() {
         const resposta = await fetch(`${API}/livros`);
 
         if (!resposta.ok) {
-            throw new Error('Erro ao buscar livros.');
+            throw new Error(`Erro ${resposta.status} ao buscar livros.`);
         }
 
         const livros = await resposta.json();
+
+        if (!Array.isArray(livros)) {
+            throw new Error('O servidor retornou uma lista inválida.');
+        }
 
         // Categoria Mangá: ID 10
         const mangas = livros.filter(livro =>
@@ -38,7 +40,7 @@ async function carregarMangas() {
                 ? `${API}${manga.imagem}`
                 : 'img/livro.png';
 
-            imagem.alt = manga.titulo;
+            imagem.alt = manga.titulo || 'Capa do mangá';
 
             imagem.onerror = () => {
                 imagem.src = 'img/livro.png';

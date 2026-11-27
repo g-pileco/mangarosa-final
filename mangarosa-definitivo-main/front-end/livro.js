@@ -46,10 +46,10 @@ async function carregarLivro() {
 
     try {
 
-        const resposta = await fetch('http://localhost:3000/livros');
+        const resposta = await fetch(`${API}/livros`);
 
         if (!resposta.ok) {
-            throw new Error('Erro ao buscar livros.');
+            throw new Error(`Erro ${resposta.status} ao buscar livros.`);
         }
 
         const livros = await resposta.json();
@@ -76,11 +76,15 @@ async function carregarLivro() {
                 : 'Produto indisponível';
 
         if (livroAtual.imagem) {
-            imagemLivro.src = `http://localhost:3000${livroAtual.imagem}`;
+            imagemLivro.src = `${API}${livroAtual.imagem}`;
             imagemLivro.alt = livroAtual.titulo;
         } else {
             imagemLivro.alt = 'Capa não cadastrada';
         }
+
+        imagemLivro.onerror = () => {
+            imagemLivro.alt = 'Imagem não encontrada';
+        };
 
         atualizarBotaoFavorito();
 

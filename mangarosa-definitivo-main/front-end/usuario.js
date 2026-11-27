@@ -1,4 +1,3 @@
-const API = 'http://localhost:3000';
 
 // Elementos da página
 const listaUsuarios = document.querySelector('.usuarios-lista');
@@ -38,7 +37,7 @@ async function carregarUsuarios() {
         });
 
         if (!resposta.ok) {
-            throw new Error('Não foi possível carregar os usuários.');
+            throw new Error(`Erro ${resposta.status}: Não foi possível carregar os usuários.`);
         }
 
         const dados = await resposta.json();
@@ -52,19 +51,26 @@ async function carregarUsuarios() {
         renderizarUsuarios();
 
     } catch (erro) {
-        console.error(erro);
-        listaUsuarios.innerHTML = '<p>Erro ao carregar os usuários.</p>';
+        console.error('Erro ao carregar usuários:', erro);
+
+        if (listaUsuarios) {
+            listaUsuarios.innerHTML = '<p>Erro ao carregar os usuários.</p>';
+        }
     }
 }
 
 // Exibe os usuários na tela
 function renderizarUsuarios() {
+    if (!listaUsuarios || !campoBusca) return;
+
     const pesquisa = campoBusca.value.toLowerCase().trim();
 
     const usuariosFiltrados = usuarios.filter(usuario => {
+        const nome = String(usuario.nome ?? '').toLowerCase();
+        const email = String(usuario.email ?? '').toLowerCase();
+
         const correspondePesquisa =
-            usuario.nome.toLowerCase().includes(pesquisa) ||
-            usuario.email.toLowerCase().includes(pesquisa);
+            nome.includes(pesquisa) || email.includes(pesquisa);
 
         const correspondeTipo =
             filtroAtual === 'todos' || usuario.tipo === filtroAtual;
@@ -85,7 +91,7 @@ function renderizarUsuarios() {
             <article class="usuario-card" data-tipo="${tipo}">
                 <div class="usuario-info">
                     <div class="usuario-icon">
-                        ${escaparHTML(usuario.nome.charAt(0).toUpperCase())}
+                        ${escaparHTML(String(usuario.nome ?? '?').charAt(0).toUpperCase())}
                     </div>
 
                     <div>
@@ -107,7 +113,7 @@ function renderizarUsuarios() {
                     <button
                         type="button"
                         class="btn-excluir"
-                        data-id="${usuario.id}">
+                        data-id="${escaparHTML(usuario.id)}">
                         Excluir
                     </button>
                 </div>
@@ -117,7 +123,9 @@ function renderizarUsuarios() {
 }
 
 // Pesquisa em tempo real
-campoBusca.addEventListener('input', renderizarUsuarios);
+if (campoBusca) {
+    campoBusca.addEventListener('input', renderizarUsuarios);
+}
 
 // Filtros de tipo
 botoesFiltro.forEach(botao => {
@@ -137,48 +145,58 @@ botoesFiltro.forEach(botao => {
 });
 
 // Exclui um usuário
-listaUsuarios.addEventListener('click', async evento => {
-    const botao = evento.target.closest('.btn-excluir');
+if (listaUsuarios) {
+    listaUsuarios.addEventListener('click', async evento => {
+        const botao = evento.target.closest('.btn-excluir');
 
-    if (!botao) return;
+        if (!botao) return;
 
-    const id = botao.dataset.id;
-    const usuario = usuarios.find(item => String(item.id) === id);
+        const id = botao.dataset.id;
+        const usuario = usuarios.find(item => String(item.id) === id);
 
-    if (!usuario) return;
+        if (!usuario) return;
 
-    if (Number(id) === Number(usuarioLogado.id)) {
-        alert('Você não pode excluir sua própria conta por aqui.');
-        return;
-    }
-
-    const confirmou = confirm(
-        `Tem certeza que deseja excluir o usuário ${usuario.nome}?`
-    );
-
-    if (!confirmou) return;
-
-    try {
-        const resposta = await fetch(`${API}/usuario/${id}`, {
-            method: 'DELETE',
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-
-        if (!resposta.ok) {
-            const erro = await resposta.json();
-            throw new Error(typeof erro === 'string' ? erro : 'Erro ao excluir usuário.');
+        if (Number(id) === Number(usuarioLogado.id)) {
+            alert('Você não pode excluir sua própria conta por aqui.');
+            return;
         }
 
-        alert('Usuário excluído com sucesso!');
-        await carregarUsuarios();
+        const confirmou = confirm(
+            `Tem certeza que deseja excluir o usuário ${usuario.nome}?`
+        );
 
-    } catch (erro) {
-        console.error(erro);
-        alert(erro.message);
-    }
-});
+        if (!confirmou) return;
+
+        try {
+            const resposta = await fetch(`${API}/usuario/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!resposta.ok) {
+                let mensagem = 'Erro ao excluir usuário.';
+
+                try {
+                    const erro = await resposta.json();
+                    mensagem = erro.message || erro.erro || mensagem;
+                } catch {
+                    // Mantém a mensagem padrão se a resposta não for JSON.
+                }
+
+                throw new Error(`Erro ${resposta.status}: ${mensagem}`);
+            }
+
+            alert('Usuário excluído com sucesso!');
+            await carregarUsuarios();
+
+        } catch (erro) {
+            console.error('Erro ao excluir usuário:', erro);
+            alert(erro.message);
+        }
+    });
+}
 
 // Inicia a página
 carregarUsuarios();

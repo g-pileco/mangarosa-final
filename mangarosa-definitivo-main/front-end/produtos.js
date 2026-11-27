@@ -3,17 +3,17 @@ const listaLivros = document.getElementById('lista-livros');
 
 async function carregarLivros() {
     try {
-        const resposta = await fetch('http://localhost:3000/livros');
+        const resposta = await fetch(`${API}/livros`);
+
+        if (!resposta.ok) {
+            throw new Error(`Erro ${resposta.status} ao buscar livros.`);
+        }
 
         const livros = await resposta.json();
 
-        if (!resposta.ok) {
-            throw new Error('Erro ao buscar livros.');
-        }
-
         listaLivros.innerHTML = '';
 
-        if (livros.length === 0) {
+        if (!Array.isArray(livros) || livros.length === 0) {
             listaLivros.textContent = 'Nenhum livro cadastrado.';
             return;
         }
@@ -24,8 +24,12 @@ async function carregarLivros() {
 
             const imagem = document.createElement('img');
             imagem.classList.add('produto-capa');
-            imagem.src = `http://localhost:3000${livro.imagem}`;
-            imagem.alt = livro.titulo;
+
+            imagem.src = livro.imagem
+                ? `${API}${livro.imagem}`
+                : '';
+
+            imagem.alt = livro.titulo || 'Capa do livro';
 
             const detalhes = document.createElement('div');
             detalhes.classList.add('produto-detalhes');
@@ -58,5 +62,3 @@ async function carregarLivros() {
         listaLivros.textContent = 'Não foi possível carregar os livros.';
     }
 }
-
-carregarLivros();

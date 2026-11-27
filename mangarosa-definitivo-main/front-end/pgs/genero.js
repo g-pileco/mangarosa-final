@@ -1,3 +1,4 @@
+
 const listaLivros = document.getElementById('lista-livros');
 const tituloGenero = document.getElementById('titulo-genero');
 
@@ -11,13 +12,17 @@ tituloGenero.textContent = nomeGenero || 'Livros';
 
 async function carregarLivros() {
     try {
-        const resposta = await fetch('http://localhost:3000/livros');
+        const resposta = await fetch(`${API}/livros`);
 
         if (!resposta.ok) {
-            throw new Error('Erro ao buscar livros.');
+            throw new Error(`Erro ${resposta.status} ao buscar livros.`);
         }
 
         const livros = await resposta.json();
+
+        if (!Array.isArray(livros)) {
+            throw new Error('O servidor retornou uma lista inválida.');
+        }
 
         // Filtra somente os livros da categoria selecionada
         const livrosFiltrados = livros.filter(livro =>
@@ -33,26 +38,29 @@ async function carregarLivros() {
         }
 
         livrosFiltrados.forEach(livro => {
-
             const card = document.createElement('article');
             card.classList.add('livro-genero-card');
 
             card.style.cursor = 'pointer';
 
             card.addEventListener('click', () => {
-            window.location.href = `../livro.html?id=${livro.id_livro}`;
+                window.location.href = `../livro.html?id=${livro.id_livro}`;
             });
 
             const imagem = document.createElement('img');
             imagem.classList.add('livro-genero-capa');
 
             if (livro.imagem) {
-                imagem.src = `http://localhost:3000${livro.imagem}`;
+                imagem.src = `${API}${livro.imagem}`;
             } else {
                 imagem.alt = 'Capa não cadastrada';
             }
 
-            imagem.alt = livro.titulo;
+            imagem.alt = livro.titulo || 'Capa do livro';
+
+            imagem.onerror = () => {
+                imagem.alt = 'Imagem não encontrada';
+            };
 
             const detalhes = document.createElement('div');
             detalhes.classList.add('livro-genero-detalhes');
