@@ -1,3 +1,4 @@
+
 const formLogin = document.getElementById('form-login');
 
 formLogin.addEventListener('submit', async (event) => {
@@ -7,7 +8,7 @@ formLogin.addEventListener('submit', async (event) => {
     const senha = document.getElementById('login-password').value;
 
     try {
-        const resposta = await fetch('http://localhost:3000/login', {
+        const resposta = await fetch(`${API}/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -25,13 +26,11 @@ formLogin.addEventListener('submit', async (event) => {
             return;
         }
 
-        // Guarda o token e os dados do usuário no navegador.
         localStorage.setItem('token', dados.token);
         localStorage.setItem('usuario', JSON.stringify(dados.usuario));
 
         alert(`Bem-vindo(a), ${dados.usuario.nome}!`);
 
-        // Encaminha o usuário conforme seu tipo.
         if (dados.usuario.tipo === 'admin') {
             window.location.href = 'produtos.html';
         } else {
@@ -57,14 +56,13 @@ formCadastro.addEventListener('submit', async (event) => {
     const dataNascimento = document.getElementById('register-birth').value.trim();
     const confirmarSenha = document.getElementById('register-confirm-password').value;
 
-    // Confere se as senhas são iguais.
     if (senha !== confirmarSenha) {
         alert('As senhas não são iguais!');
         return;
     }
 
     try {
-        const resposta = await fetch('http://localhost:3000/cadastro', {
+        const resposta = await fetch(`${API}/cadastro`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -94,4 +92,3 @@ formCadastro.addEventListener('submit', async (event) => {
         alert('Não foi possível conectar ao servidor.');
     }
 });
-
